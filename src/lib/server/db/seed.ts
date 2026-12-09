@@ -263,17 +263,17 @@ async function seed() {
     // --- 4. CREATE SERVICES (You need service IDs for the post links) ---
     const insertedServices = await db.insert(services).values([
       {name: "Flutter App Development", measure: "project", points: 100.0, category: "541511", photo1: "/flutter.jpg", 
-          photo2: "/flutter2.jpg", description: "Cross-platform mobile app development (Android/iOS).", headline: "Your App Idea, Realized.", userId: users[2].id },
-      {name: "Website Development", measure: "project", points: 100.0, category: "541511", photo1: "/website.jpg", description: "Websites made on Cloudflare and Github.", headline: "Your Website Realized.", userId: users[2].id },          
-      {name: "Agricultural Consultation Services", measure: "day", points: 30.0, category: " 541690", photo1: "/planter.jpg", description: "Agricultural extension services for small plots", headline: "Professional agriultural consultation", userId: users[1].id },
-      {name: "Office Cleaning Services", measure: "day", points: 10.0, category: "561720", photo1: "/office2.jpg", description: "We do office cleaning.", headline: "Professional Office Cleaning.", userId: users[0].id },
+          photo2: "/flutter2.jpg", description: "Cross-platform mobile app development (Android/iOS).", headline: "Your App Idea, Realized.", userId: users[1].id },
+      {name: "Website Development", measure: "project", points: 100.0, category: "541511", photo1: "/website.jpg", description: "Websites made on Cloudflare and Github.", headline: "Your Website Realized.", userId: users[1].id },          
+      {name: "Agricultural Consultation Services", measure: "day", points: 30.0, category: " 541690", photo1: "/planter.jpg", description: "Agricultural extension services for small plots", headline: "Professional agriultural consultation", userId: users[2].id },
+      {name: "Office Cleaning Services", measure: "day", points: 10.0, category: "561720", photo1: "/office2.jpg", description: "We do office cleaning.", headline: "Professional Office Cleaning.", userId: users[2].id },
       {name: "Yoga lessons", measure: "hour", points: 10.0, category: "713940", photo1: "/yoga.jpg", description: "We do ashtanga yoga.", headline: "Ashtanga yoga is part of the 8 limbs of yoga.", userId: users[3].id }
     ]).returning({ id: services.id }); // Get the IDs of the newly inserted services
 
 
     // --- CREATE WISHES ---
     const wishesToInsert = [
-      {name: "Wired Headset with Mic", measure: "unit", points: 6.0, category: "8518.30.00", photo1: "/headset.jpg", description: "I need a Wired Headset with Mic for Zoom calls.", headline: "Wired Headset with Mic for Zoom calls", userId: users[2].id }
+      {name: "Wired Headset with Mic", measure: "unit", points: 6.0, category: "8518.30.00", photo1: "/headset.jpg", description: "I need a Wired Headset with Mic for Zoom calls.", headline: "Wired Headset with Mic for Zoom calls", userId: users[1].id }
     ];
     
     await db.insert(wishes).values(wishesToInsert);
@@ -281,7 +281,7 @@ async function seed() {
 
     // --- CREATE REQYESTS ---
     const reqsToInsert = [
-      {name: "Caregiver to care for my father", measure: "shift", points: 20.0, category: "624120", photo1: "/nurse.jpg", description: "I need a Caregiver to care for my father.", headline: "Caregiver needed", userId: users[2].id }
+      {name: "Caregiver to care for my father", measure: "shift", points: 20.0, category: "624120", photo1: "/nurse.jpg", description: "I need a Caregiver to care for my father.", headline: "Caregiver needed", userId: users[1].id }
     ];
     
     await db.insert(requests).values(reqsToInsert);
@@ -317,6 +317,7 @@ async function seed() {
     console.log("✨ Seeding complete! Users, Products, Services, and Posts created.");    
   }
 }
+
 
 
 // --------------------------------------------------------
