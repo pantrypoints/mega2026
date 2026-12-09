@@ -112,7 +112,9 @@
 
     let imagekit: ImageKit;
 
-    import { PUBLIC_IMAGEKIT_URL_ENDPOINT, PUBLIC_IMAGEKIT_PUBLIC_KEY } from '$env/static/public';
+    // import { PUBLIC_IMAGEKIT_URL_ENDPOINT, PUBLIC_IMAGEKIT_PUBLIC_KEY } from '$env/static/public';
+    import { env } from '$env/dynamic/public';
+    const { PUBLIC_IMAGEKIT_URL_ENDPOINT, PUBLIC_IMAGEKIT_PUBLIC_KEY } = env;
 
     async function uploadImage(event: Event) {
         const input = event.target as HTMLInputElement;

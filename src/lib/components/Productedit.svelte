@@ -9,7 +9,11 @@
     getSubcategoriesForChapter, getDetailsForSubcategory, parseHSCode 
   } from '$lib/data/hsData';
   import ImageKit from 'imagekit-javascript';
-  import { PUBLIC_IMAGEKIT_URL_ENDPOINT, PUBLIC_IMAGEKIT_PUBLIC_KEY } from '$env/static/public';
+
+  import { env } from '$env/dynamic/public';
+  const { PUBLIC_IMAGEKIT_URL_ENDPOINT, PUBLIC_IMAGEKIT_PUBLIC_KEY } = env;
+
+  // import { PUBLIC_IMAGEKIT_URL_ENDPOINT, PUBLIC_IMAGEKIT_PUBLIC_KEY } from '$env/static/public';
   
   // Props
   let { 

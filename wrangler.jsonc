@@ -11,6 +11,7 @@
 		"enabled": true
 	},
     "vars": { 
-    	"DATABASE_URL": "libsql://01-2026-jundalisay.aws-ap-northeast-1.turso.io" 
+    	"DATABASE_URL": "libsql://binan-pantrypoints.aws-ap-northeast-1.turso.io" 
     }
 }
+
