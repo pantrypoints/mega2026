@@ -19,6 +19,9 @@ bun run db:generate && bun run db:push && bun run src/lib/server/db/seed.ts
 bun run db:seed
 bun src/lib/server/db/seed.ts
 
+deploy:
+npm install --legacy-peer-deps && npm run build
+
 
 
 Use locals.db for your load functions and Actions.
