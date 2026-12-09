@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Save, Pencil, Megaphone, Sigma, ArrowLeft, Pen, Image, Tag, ChevronDown, Ruler, Package } from 'lucide-svelte';
+  import { Save, Pencil, Megaphone, Sigma, ArrowLeft, Pen, Image, Tag, ChevronDown, Ruler, Package }from '@lucide/svelte';
   import { enhance } from '$app/forms';
   import { onMount } from 'svelte';
   import type { PageData } from './$types';

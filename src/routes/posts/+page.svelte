@@ -1,50 +1,48 @@
 <script lang="ts">
     import { onMount, onDestroy } from 'svelte';
-    import { marked } from 'marked'; 
-    import { Megaphone } from 'lucide-svelte';
+    import { marked } from 'marked';
+    import { Megaphone }from '@lucide/svelte';
     import { m } from '$lib/paraglide/messages.js';
+    import Points from '$lib/components/Points.svelte';
 
-    // State variables
+    let { data } = $props();
+
+    // Local reactive copy of posts (initialized from SSR data)
+    let posts = $state(data.posts);
+
+    // Keep it in sync if `data` itself changes (navigation, invalidateAll, form action)
+    $effect(() => {
+        posts = data.posts;
+    });
+
     let content = $state('');
     let loading = $state(false);
     let error = $state('');
 
-    // Props from load function
-    let { data } = $props();
-    let posts = $state(data.posts);
-
-    // Configure marked globally for sanitization and GFM support
     marked.setOptions({
         sanitize: true,
         smartLists: true,
         gfm: true,
-        breaks: true // Enables GFM line breaks
+        breaks: true
     });
 
     async function createPost(event: Event) {
-        // Prevent default form submission
         event.preventDefault();
-
         if (!content.trim()) {
             error = 'Please enter some content';
             return;
         }
-
-        loading = true; // Button disables here
+        loading = true;
         error = '';
-
         try {
             const response = await fetch(window.location.pathname, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ content })
             });
-
             if (response.ok) {
-                // SUCCESS PATH: Clear input
                 content = '';
             } else {
-                // FAILURE PATH
                 const result = await response.json();
                 error = result.message || 'Failed to create post';
             }
@@ -52,43 +50,56 @@
             console.error('Error creating post:', err);
             error = 'Network error or failed to connect to API.';
         } finally {
-            // FIX: This block always executes, ensuring the loading state is reset
             loading = false;
         }
     }
 
-    // --- SSE Setup ---
     let events: EventSource | null = null;
 
     onMount(() => {
-        // The SSE URL is the current path: /posts
         events = new EventSource(window.location.pathname);
         events.onmessage = (event) => {
             const post = JSON.parse(event.data);
-            // Prepend new post to the local state array
             posts = [post, ...posts];
         };
-    });
 
-    onDestroy(() => {
-        if (events) {
-            events.close();
-        }
+        // live clock
+        const el = document.getElementById('live-datetime');
+        const update = () => {
+            if (!el) return;
+            el.textContent = new Date().toLocaleString(undefined, {
+                year: 'numeric', month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit', hour12: true
+            });
+        };
+        update();
+        const interval = setInterval(update, 30_000);
+
+        return () => {
+            events?.close();
+            clearInterval(interval);
+        };
     });
 </script>
 
 
 
+
 <div class="min-h-screen bg-sky-50 flex flex-col items-center p-4 sm:p-8 transition-colors">
- 
-    <div class="w-full max-w-4xl mb-8 text-center">
-        <h1 class="text-4xl font-extrabold text-gray-900 mb-2">
-            {m.posts()}
-        </h1>
-        <p class="text-lg text-gray-600">
-            {m.whats_up()}
-        </p>
+    <div class="w-full max-w-4xl mb-8">
+        <div class="grid grid-cols-2 gap-4">
+            <!-- Left column: Posts + live date/time -->
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold text-gray-900 mb-2">
+                    {m.posts()}
+                </h1>
+                <p id="live-datetime" class="text-sm sm:text-base text-gray-500 font-medium"></p>
+            </div>
+
+            <Points subtext="1 kilo rice = 50 pesos" />
+        </div>
     </div>
+
 
     <div class="w-full max-w-4xl bg-white p-8 sm:p-10 rounded-3xl shadow-2xl border-t-4 border-sky-500 mb-10 transition-colors">
         <form onsubmit={createPost} class="space-y-4">

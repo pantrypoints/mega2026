@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { ArrowUpDown, ChevronLeft, ChevronRight, User, Calendar, Star, Tag, Package } from 'lucide-svelte';
+  import { ArrowUpDown, ChevronLeft, ChevronRight, User, Calendar, Star, Tag, Package }from '@lucide/svelte';
   import { m } from '$lib/paraglide/messages.js';
 
   export let data: PageData;

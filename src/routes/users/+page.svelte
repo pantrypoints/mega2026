@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { Search, ArrowUpDown, User, Heart, Brain, BicepsFlexed, Moon, FlaskConical, Orbit, Sun, HandFist, Flower, Sword } from 'lucide-svelte';
+  import { Search, ArrowUpDown, User, Heart, Brain, BicepsFlexed, Moon, FlaskConical, Orbit, Sun, HandFist, Flower, Sword }from '@lucide/svelte';
   import { goto } from '$app/navigation';
   import { m } from '$lib/paraglide/messages.js';
 

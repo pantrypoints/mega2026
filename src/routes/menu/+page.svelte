@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import { BookOpen, PiggyBank, Sun, Moon, HandHelping, HandCoins, ListChecks, Bell, MessageCircle, LogOut, ScrollText, ChartNoAxesCombined, CircleQuestionMark, Megaphone, Shirt, Utensils, Users, User, Tally5 } from 'lucide-svelte';
+  import { BookOpen, PiggyBank, Sun, Moon, HandHelping, HandCoins, ListChecks, Bell, MessageCircle, LogOut, ScrollText, ChartNoAxesCombined, CircleQuestionMark, Megaphone, Shirt, Utensils, Users, User, Tally5 }from '@lucide/svelte';
   import { onMount } from 'svelte';
   import { fade } from 'svelte/transition';
 

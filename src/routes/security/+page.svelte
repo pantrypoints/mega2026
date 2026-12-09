@@ -2,7 +2,7 @@
     import { enhance } from '$app/forms';
     import { m } from '$lib/paraglide/messages';
     import { page } from '$app/stores';
-    import { Eye, EyeOff, Key, Hash, Lock, Shield, CheckCircle, AlertCircle, ArrowLeft } from 'lucide-svelte';
+    import { Eye, EyeOff, Key, Hash, Lock, Shield, CheckCircle, AlertCircle, ArrowLeft }from '@lucide/svelte';
     
     // let form = $page.form;
     // let { data } = $props();

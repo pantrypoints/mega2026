@@ -355,7 +355,7 @@ info
   import './layout.css';
   import favicon from '$lib/assets/favicon.svg';
   import FAB from '$lib/components/FAB.svelte';
-    import { MessageSquare, Bell } from 'lucide-svelte'; 
+    import { MessageSquare, Bell }from '@lucide/svelte'; 
 
   let { data, children } = $props();
 </script>
@@ -656,7 +656,7 @@ TRANSACTION SHOW COLORFUL:
 
 <script lang="ts">
   import type { PageData } from './$types';
-  import { ArrowLeft, Calendar, DollarSign, Tag, FileText, CheckCircle, XCircle, Clock, Users, Package, ArrowUpRight, ArrowDownRight } from 'lucide-svelte';
+  import { ArrowLeft, Calendar, DollarSign, Tag, FileText, CheckCircle, XCircle, Clock, Users, Package, ArrowUpRight, ArrowDownRight }from '@lucide/svelte';
   import { page } from '$app/state';
   
   export let data: PageData;

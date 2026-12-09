@@ -1,7 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import type { ActionData } from './$types';
-  import { Save, Pencil, Megaphone, Sigma, ArrowLeft, Pen, Image, Tag, ChevronDown, Ruler } from 'lucide-svelte';
+  import { Save, Pencil, Megaphone, Sigma, ArrowLeft, Pen, Image, Tag, ChevronDown, Ruler }from '@lucide/svelte';
   import { naicsSectors, naicsSubsectors, naicsIndustries } from '$lib/data/naicsData';
   import * as m from '$lib/paraglide/messages';
   

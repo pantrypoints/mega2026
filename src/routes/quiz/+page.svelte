@@ -1,7 +1,7 @@
 <script lang="ts">
   import { QUESTIONS, OPTIONS } from '$lib/data/quiz';
   import { enhance } from '$app/forms';
-  import { House, User, ArrowLeft, Loader2 } from 'lucide-svelte';
+  import { House, User, ArrowLeft, Loader2 }from '@lucide/svelte';
   import { fade, fly } from 'svelte/transition';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';

@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { PageData } from './$types';
-    import { HandCoins, HandHelping, ArrowLeft, Calendar, DollarSign, Tag, FileText, CheckCircle, XCircle, Clock, Users, Package, ArrowUpRight, ArrowDownRight, User } from 'lucide-svelte';
+    import { HandCoins, HandHelping, ArrowLeft, Calendar, DollarSign, Tag, FileText, CheckCircle, XCircle, Clock, Users, Package, ArrowUpRight, ArrowDownRight, User }from '@lucide/svelte';
     import { page } from '$app/state';
     
     export let data: PageData;
@@ -174,10 +174,10 @@
                                 <div class="font-bold text-gray-900">{data.transaction.amount}</div>
                             </div>
                         {/if}
-                        <div>
+<!--                         <div>
                             <div class="text-sm text-gray-500">Category</div>
                             <div class="font-bold text-gray-900">{data.transaction.category}</div>
-                        </div>
+                        </div> -->
                         <div>
                             <div class="text-sm text-gray-500">Type</div>
                             <div class="font-bold text-gray-900 capitalize">{data.transaction.kind}</div>

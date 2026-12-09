@@ -15,6 +15,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 
   // Get product details from URL params
   const initial = url.searchParams.get('initial');
+  const initialid = url.searchParams.get('initialid');
   const name = url.searchParams.get('name');
   const points = url.searchParams.get('points');
   const measure = url.searchParams.get('measure');
@@ -23,7 +24,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
   const giverId = url.searchParams.get('giverId');
 
 
-  if (!name || !points || !measure || !category || !giverId || !initial) {
+  if (!name || !points || !measure || !category || !giverId || !initial || !initialid) {
     throw error(400, 'Missing product information');
   }
 
@@ -45,6 +46,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
       measure,
       category,
       initial,
+      initialid,
       photo: photo || null
     },
     giver: {
@@ -69,6 +71,7 @@ export const actions: Actions = {
     const kind = formData.get('kind')?.toString();
     const giverId = formData.get('giverId')?.toString();
     const initial = formData.get('initial')?.toString();
+    const initialid = formData.get('initialid')?.toString();
 
     const productName = formData.get('productName')?.toString();
     const productPoints = formData.get('productPoints')?.toString();
@@ -140,6 +143,7 @@ export const actions: Actions = {
     confirmParams.set('amount', amount);
     confirmParams.set('kind', kind);
     confirmParams.set('initial', initial);
+    confirmParams.set('initialid', initialid);
     confirmParams.set('giverId', giverId);
     confirmParams.set('getterId', getter.id);
     // confirmParams.set('giverAvatar', giver.avatar);

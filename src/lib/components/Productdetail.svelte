@@ -1,5 +1,5 @@
 <script lang="ts">
-import { ArrowLeft, Star, Tag, Ruler, Handshake, Edit, Trash2, Package } from 'lucide-svelte';
+import { ArrowLeft, Star, Tag, Ruler, Handshake, Edit, Trash2, Package }from '@lucide/svelte';
 import { m } from '$lib/paraglide/messages.js';
 import { scale } from 'svelte/transition';
 import { enhance } from '$app/forms';
@@ -50,6 +50,7 @@ function closeAmountModal() {
 function defaultBuildTransactionParams(item: any): URLSearchParams {
     const params = new URLSearchParams();
     params.set('initial', itemType === 'wish' ? 'w' : 'p');
+    params.set('initialid', item.id);
     params.set('name', item.name);
     params.set('points', String(item.points));
     params.set('measure', item.measure || '');

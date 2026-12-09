@@ -9,6 +9,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
   if (!locals.user) throw redirect(302, '/login');
 
   const initial = url.searchParams.get('initial');
+  const initialid = url.searchParams.get('initialid');  
   const name = url.searchParams.get('name');
   const points = url.searchParams.get('points');
   const measure = url.searchParams.get('measure');
@@ -19,7 +20,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
   const getterId = url.searchParams.get('getterId');
   const kind = url.searchParams.get('kind');
 
-  if (!initial || !name || !points || !measure || !category || !amount || !giverId || !getterId) {
+  if (!initial || !initialid || !name || !points || !measure || !category || !amount || !giverId || !getterId) {
     throw error(400, 'Missing transaction information');
   }
 
@@ -33,6 +34,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 
   return {
     initial,
+    initialid,
     kind,
     product: { name, points: parsedPoints, measure, category, photo: photo || null },
     amount: parsedAmount,
@@ -49,6 +51,7 @@ export const actions: Actions = {
     const formData = await request.formData();
 
     const initial = formData.get('initial')?.toString();
+    const initialid = formData.get('initialid')?.toString();
     const productName = formData.get('productName')?.toString();
     const productPoints = formData.get('productPoints')?.toString();
     const productMeasure = formData.get('productMeasure')?.toString();
@@ -59,7 +62,7 @@ export const actions: Actions = {
     const getterId = formData.get('getterId')?.toString();
     const kind = formData.get('kind')?.toString();
 
-    if (!initial || !productName || !productPoints || !amount || !giverId || !getterId || !kind) {
+    if (!initial || !initialid || !productName || !productPoints || !amount || !giverId || !getterId || !kind) {
       throw error(400, 'Missing transaction data');
     }
 
@@ -71,6 +74,7 @@ export const actions: Actions = {
       .insert(transactions)
       .values({
         initial,
+        initialid,
         name: productName,
         points: totalPoints, // Schema expects total points for this transaction
         measure: productMeasure,
@@ -87,3 +91,5 @@ export const actions: Actions = {
     throw redirect(303, `/transactions/success?id=${transaction.id}&points=${totalPoints}`);
   }
 };
+
+

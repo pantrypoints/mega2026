@@ -1,26 +1,44 @@
 <script lang="ts">
   import * as m from '$lib/paraglide/messages';
-  import { Users, Package, Zap, TrendingUp, ShoppingBag, Briefcase, Heart, MessageSquare, ArrowRightLeft, HandHeart } from 'lucide-svelte';
+  import { Users, Package, Zap, TrendingUp, ShoppingBag, Briefcase, Heart, MessageSquare, ArrowRightLeft, HandHeart }from '@lucide/svelte';
   
   let activeTab = $state('users');
   
   let { data } = $props();
+  let { userStats, itemStats, pointStats } = $derived(data);
   
-  // Helper function to generate SVG path from trend data
-  function getPath(trend: number[]) {
-    if (!trend || trend.length === 0) return '';
-    const max = Math.max(...trend);
-    const min = Math.min(...trend);
-    const range = max - min || 1;
-    const step = 160 / (trend.length - 1);
+  // // Helper function to generate SVG path from trend data
+  // function getPath(trend: number[]) {
+  //   if (!trend || trend.length === 0) return '';
+  //   const max = Math.max(...trend);
+  //   const min = Math.min(...trend);
+  //   const range = max - min || 1;
+  //   const step = 160 / (trend.length - 1);
     
-    return trend.map((value, i) => {
-      const x = i * step;
-      const y = 40 - ((value - min) / range) * 30;
-      return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
-    }).join(' ');
-  }
+  //   return trend.map((value, i) => {
+  //     const x = i * step;
+  //     const y = 40 - ((value - min) / range) * 30;
+  //     return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
+  //   }).join(' ');
+  // }
+
+  let points = $derived.by(() => {
+        const w = 300, h = 80, pad = 4;
+        const max = Math.max(...userStats.trend, 1);
+        const stepX = (w - pad * 2) / Math.max(userStats.trend.length - 1, 1);
+        return userStats.trend
+            .map((v, i) => {
+                const x = pad + i * stepX;
+                const y = h - pad - (v / max) * (h - pad * 2);
+                return `${x},${y}`;
+            })
+            .join(' ');
+    });
+
+    let maxTrend = $derived(Math.max(...userStats.trend, 1));
 </script>
+
+
 
 
 
@@ -62,27 +80,45 @@
       <div class="p-6 lg:p-10">
         <!-- Users Tab -->
         {#if activeTab === 'users'}
-          <div class="grid gap-6 md:grid-cols-3">
-            <div class="bg-sky-50 rounded-2xl p-8 border border-sky-100 flex flex-col justify-center">
-              <p class="text-sky-600 font-black text-xs uppercase tracking-widest mb-1">
-                {m.total_users()}
-              </p>
-              <h2 class="text-6xl font-black text-sky-900 tracking-tighter">
-                {data.userStats.total}
-              </h2>
-            </div>
-            <div class="md:col-span-2 bg-white rounded-2xl p-6 border border-gray-100 shadow-sm relative overflow-hidden">
-              <div class="flex justify-between items-start mb-4">
-                <h3 class="text-gray-400 font-bold text-xs uppercase">
-                  {m.monthly_registration_trend()}
-                </h3>
-                <TrendingUp class="text-emerald-400 w-5 h-5" />
-              </div>
-              <svg viewBox="0 0 160 40" class="w-full h-24 stroke-sky-500 fill-none stroke-[3]" preserveAspectRatio="none">
-                <path d={getPath(data.userStats.trend)} stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-          </div>
+          <section class="space-y-4">
+    <h2 class="text-lg font-bold">Users</h2>
+
+    <div class="flex gap-6">
+        <div>
+            <p class="text-xs uppercase text-gray-500">Total users</p>
+            <p class="text-2xl font-bold">{userStats.total}</p>
+        </div>
+        <div>
+            <p class="text-xs uppercase text-gray-500">New this month</p>
+            <p class="text-2xl font-bold">{userStats.trend.at(-1) ?? 0}</p>
+        </div>
+    </div>
+
+    <!-- Trend line: new users per month -->
+    <div>
+        <p class="text-xs uppercase text-gray-500 mb-1">New users (last 6 months)</p>
+        <svg viewBox="0 0 300 80" class="w-full h-24">
+            <polyline
+                points={points}
+                fill="none"
+                stroke="#0d9488"
+                stroke-width="2"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+            />
+            {#each userStats.trend as v, i}
+                {@const x = 4 + i * ((300 - 8) / Math.max(userStats.trend.length - 1, 1))}
+                {@const y = 80 - 4 - (v / maxTrend) * (80 - 8)}
+                <circle cx={x} cy={y} r="3" fill="#0d9488" />
+            {/each}
+        </svg>
+        <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+            {#each userStats.labels as label}
+                <span>{label.slice(5)}</span>
+            {/each}
+        </div>
+    </div>
+</section>
 
         <!-- Items Tab -->
         {:else if activeTab === 'items'}

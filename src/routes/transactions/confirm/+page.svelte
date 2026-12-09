@@ -1,12 +1,12 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { Handshake, ArrowLeft, Star, User, Package, Tag, ArrowRight, CheckCircle } from 'lucide-svelte';
+  import { Handshake, ArrowLeft, Star, User, Package, Tag, ArrowRight, CheckCircle }from '@lucide/svelte';
   import { enhance } from '$app/forms';
   import { m } from '$lib/paraglide/messages.js';
   
   export let data: PageData;
   
-  const { initial, kind, product, amount, totalPoints, giver, getter } = data;
+  const { initial, initialid, kind, product, amount, totalPoints, giver, getter } = data;
 </script>
 
 
@@ -124,6 +124,7 @@
     <!-- Action Buttons -->
     <form method="POST" action="" use:enhance class="space-y-4">
       <input type="hidden" name="initial" value={initial} />
+      <input type="hidden" name="initialid" value={initialid} />
       <input type="hidden" name="productName" value={product.name} />
       <input type="hidden" name="productPoints" value={product.points} />
       <input type="hidden" name="productMeasure" value={product.measure} />

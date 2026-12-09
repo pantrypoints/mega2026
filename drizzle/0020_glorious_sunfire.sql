@@ -1,0 +1,1 @@
+ALTER TABLE `transactions` ADD `initialid` text NOT NULL;

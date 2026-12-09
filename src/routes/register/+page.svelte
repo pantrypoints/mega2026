@@ -2,7 +2,7 @@
     import { enhance } from '$app/forms';
     import { m } from '$lib/paraglide/messages';
     import { page } from '$app/stores';
-    import { Hand, Loader2, Check, X, Info, Eye, EyeOff, Upload, User } from 'lucide-svelte';
+    import { Hand, Loader2, Check, X, Info, Eye, EyeOff, Upload, User }from '@lucide/svelte';
     import { debounce } from '$lib/utils/debounce';
 
     let form = $page.form;

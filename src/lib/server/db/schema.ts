@@ -16,7 +16,7 @@ export const user = sqliteTable('user', {
   dateOfBirth: text('date_of_birth'),
   status: text('status'),
   seeking: text('seeking'),
-  rel: text('rel').notNull().default('off'),
+  rel: text('rel').notNull().default('off'), // sepwc, sep, 
   nationality: text('nationality'),
   ethnicity: text('ethnicity'),
   email: text('email'),
@@ -186,6 +186,7 @@ export const transactions = sqliteTable('transactions', {
   photo: text('photo'),
   notes: text('notes'),
   initial: text('initial').notNull(), // w r p s
+  initialid: text('initialid').notNull(), // w r p s  
   kind: text('kind').notNull(), // 'debt' or 'credit'
   category: text('category').notNull(), // HS Code or MCC Code
   status: text('status').notNull().default('accepted'), // 'pending', 'accepted', 'cancelled', 'transferred'

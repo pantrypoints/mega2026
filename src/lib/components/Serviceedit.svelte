@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Image, ArrowLeft, Save, Tag, ChevronDown } from 'lucide-svelte';
+  import { Image, ArrowLeft, Save, Tag, ChevronDown }from '@lucide/svelte';
   import { enhance } from '$app/forms';
   import { onMount } from 'svelte';
   import { m } from '$lib/paraglide/messages.js';

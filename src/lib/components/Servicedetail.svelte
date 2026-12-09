@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { ArrowLeft, Star, Tag, Ruler, Briefcase, Camera, Handshake, Edit, Trash2 } from 'lucide-svelte';
+  import { ArrowLeft, Star, Tag, Ruler, Briefcase, Camera, Handshake, Edit, Trash2 }from '@lucide/svelte';
   import { enhance } from '$app/forms';
   import { getNAICSDescription } from '$lib/data/naicsData';
   import { m } from '$lib/paraglide/messages.js';
@@ -26,7 +26,8 @@
   // Prepare transaction parameters for the URL
   const transactionParams = new URLSearchParams();
   transactionParams.set('initial', itemType === 'request' ? 'r' : 's');
-  transactionParams.set(`${itemType}Id`, String(item.id));
+  // transactionParams.set(`${itemType}Id`, String(item.id));
+  transactionParams.set(`initialid`, String(item.id));
   transactionParams.set('name', item.name);
   transactionParams.set('points', String(item.points));
   transactionParams.set('measure', item.measure);

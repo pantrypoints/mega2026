@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Search, ArrowUpDown, Star, Tag } from 'lucide-svelte';
+    import { Search, ArrowUpDown, Star, Tag }from '@lucide/svelte';
     import { goto } from '$app/navigation';
     import { m } from '$lib/paraglide/messages.js';
 

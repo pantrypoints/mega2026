@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { CheckCircle, ArrowRight, Home, FileText, User, Users, ArrowUpRight, ArrowDownRight } from 'lucide-svelte';
+  import { CheckCircle, ArrowRight, Home, FileText, User, Users, ArrowUpRight, ArrowDownRight }from '@lucide/svelte';
   import { m } from '$lib/paraglide/messages.js';
 
   export let data: PageData;
@@ -93,12 +93,12 @@
             {transaction.amount} {transaction.measure}
           </div>
         </div>
-        <div class="bg-white rounded-xl p-4 shadow-sm">
+<!--         <div class="bg-white rounded-xl p-4 shadow-sm">
           <div class="text-sm text-gray-500 mb-1">{m.category()}</div>
           <div class="font-bold text-lg text-gray-900">
             {transaction.category}
           </div>
-        </div>
+        </div> -->
         <div class="bg-white rounded-xl p-4 shadow-sm">
           <div class="text-sm text-gray-500 mb-1">{m.kind()}</div>
           <div class="font-bold text-lg uppercase text-gray-900">

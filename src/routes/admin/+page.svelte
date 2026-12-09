@@ -1,7 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import { goto } from '$app/navigation';
-  import { Users, Package, Briefcase, Heart, MessageSquare, Download, LogOut } from 'lucide-svelte';
+  import { Users, Package, Briefcase, Heart, MessageSquare, Download, LogOut }from '@lucide/svelte';
   
   let { data, form } = $props();
   

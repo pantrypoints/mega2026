@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import * as m from '$lib/paraglide/messages';
-  import { MapPin, Mail, Clock, MessageCircle, Send, Globe } from 'lucide-svelte';
+  import { MapPin, Mail, Clock, MessageCircle, Send, Globe }from '@lucide/svelte';
   
   let mapInitialized = false;
   let mapContainer: HTMLDivElement;

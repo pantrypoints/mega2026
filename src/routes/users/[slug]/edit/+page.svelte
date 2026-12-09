@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { PageData } from './$types';
-    import { ArrowLeft, User, Info, Upload } from 'lucide-svelte';
+    import { ArrowLeft, User, Info, Upload }from '@lucide/svelte';
     import { enhance } from '$app/forms';
     import { m } from '$lib/paraglide/messages.js';
     

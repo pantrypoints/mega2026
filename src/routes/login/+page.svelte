@@ -177,17 +177,17 @@ async function handleReset(event: Event) {
 <!-- Modal Overlay -->
 {#if isModalOpen}
 <div 
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm transition-all duration-300 overflow-y-auto"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-all duration-300 overflow-y-auto"
     onclick={closeModal}
 >
     <!-- Modal Content -->
     <div 
-        class="relative w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border-t-4 border-teal-500 dark:border-teal-600 transform transition-all duration-300 scale-100 my-8 max-h-[90vh] overflow-y-auto"
+        class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border-t-4 border-teal-500 transform transition-all duration-300 scale-100 my-8 max-h-[90vh] overflow-y-auto"
         onclick={(e) => e.stopPropagation()}
     >
         <!-- Modal Header -->
-        <div class="sticky top-0 z-10 p-6 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 rounded-t-2xl">
-            <h2 class="text-2xl font-bold text-gray-800 dark:text-white text-center">
+        <div class="sticky top-0 z-10 p-6 border-b border-gray-200 bg-white rounded-t-2xl">
+            <h2 class="text-2xl font-bold text-gray-800 text-center">
                 {#if resetSuccess}
                     {m.success()}
                 {:else if isVerified}
@@ -196,7 +196,7 @@ async function handleReset(event: Event) {
                     {m.verify_identity_title()}
                 {/if}
             </h2>
-            <p class="text-sm text-gray-500 dark:text-gray-400 text-center mt-1">
+            <p class="text-sm text-gray-500 text-center mt-1">
                 {#if resetSuccess}
                     {resetMessage}
                 {:else if isVerified}
@@ -206,7 +206,7 @@ async function handleReset(event: Event) {
                 {/if}
             </p>
             {#if !isVerified && !resetSuccess}
-            <p class="text-xs text-red-500 dark:text-red-400 text-center mt-2">
+            <p class="text-xs text-red-500 text-center mt-2">
                 {m.failed_attempts_warning()}
             </p>
             {/if}
@@ -216,12 +216,12 @@ async function handleReset(event: Event) {
         <div class="p-6">
             {#if resetSuccess}
                 <div class="text-center">
-                    <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                         </svg>
                     </div>
-                    <p class="text-gray-600 dark:text-gray-400">{m.redirecting_to_login()}</p>
+                    <p class="text-gray-600">{m.redirecting_to_login()}</p>
                 </div>
             {:else if !isVerified}
 
@@ -231,34 +231,34 @@ async function handleReset(event: Event) {
                     <!-- Username Field -->
                     {#if !data?.user?.username}
                     <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 dark:text-gray-400 mb-1">
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">
                             {m.username()}
                         </label>
                         <input 
                             type="text"
                             bind:value={username}
                             required 
-                            class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
+                            class="w-full px-3 py-2 rounded-lg bg-gray-100 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
                         />
                     </div>
                     {/if}
                     
                     <!-- Codename -->
                     <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 dark:text-gray-400 mb-1">
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">
                             {m.codename()}
                         </label>
                         <input 
                             type="text"
                             bind:value={codename}
                             required 
-                            class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
+                            class="w-full px-3 py-2 rounded-lg bg-gray-100 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
                         />
                     </div>
 
                     <!-- PIN -->
                     <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 dark:text-gray-400 mb-1">
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">
                             {m.pin()}
                         </label>
                         <input 
@@ -266,20 +266,20 @@ async function handleReset(event: Event) {
                             bind:value={pin}
                             maxlength="6" 
                             required 
-                            class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
+                            class="w-full px-3 py-2 rounded-lg bg-gray-100 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
                         />
                     </div>
 
                     <!-- Gender Selection -->
                     <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 dark:text-gray-400 mb-1">
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">
                             {m.gender()}
                         </label>
                         <div class="grid grid-cols-3 gap-3">
                             <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border-2 cursor-pointer transition
                                 {gender === 'male' 
-                                    ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/30' 
-                                    : 'border-gray-300 dark:border-gray-700 hover:border-teal-500 dark:hover:border-teal-500'}">
+                                    ? 'border-teal-500 bg-teal-50' 
+                                    : 'border-gray-300 hover:border-teal-500'}">
                                 <input 
                                     type="radio" 
                                     name="gender_radio" 
@@ -287,12 +287,12 @@ async function handleReset(event: Event) {
                                     bind:group={gender}
                                     class="w-4 h-4 text-teal-600" 
                                 />
-                                <span class="text-sm text-gray-700 dark:text-gray-300">{m.male()}</span>
+                                <span class="text-sm text-gray-700">{m.male()}</span>
                             </label>
                             <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border-2 cursor-pointer transition
                                 {gender === 'female' 
-                                    ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/30' 
-                                    : 'border-gray-300 dark:border-gray-700 hover:border-teal-500 dark:hover:border-teal-500'}">
+                                    ? 'border-teal-500 bg-teal-50' 
+                                    : 'border-gray-300 hover:border-teal-500'}">
                                 <input 
                                     type="radio" 
                                     name="gender_radio" 
@@ -300,12 +300,12 @@ async function handleReset(event: Event) {
                                     bind:group={gender}
                                     class="w-4 h-4 text-teal-600" 
                                 />
-                                <span class="text-sm text-gray-700 dark:text-gray-300">{m.female()}</span>
+                                <span class="text-sm text-gray-700">{m.female()}</span>
                             </label>
                             <label class="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border-2 cursor-pointer transition
                                 {gender === 'other' 
-                                    ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/30' 
-                                    : 'border-gray-300 dark:border-gray-700 hover:border-teal-500 dark:hover:border-teal-500'}">
+                                    ? 'border-teal-500 bg-teal-50' 
+                                    : 'border-gray-300 hover:border-teal-500'}">
                                 <input 
                                     type="radio" 
                                     name="gender_radio" 
@@ -313,15 +313,15 @@ async function handleReset(event: Event) {
                                     bind:group={gender}
                                     class="w-4 h-4 text-teal-600" 
                                 />
-                                <span class="text-sm text-gray-700 dark:text-gray-300">{m.other()}</span>
+                                <span class="text-sm text-gray-700">{m.other()}</span>
                             </label>
                         </div>
                     </div>
 
                     <!-- Error Message -->
                     {#if verificationError}
-                        <div class="p-3 bg-red-100 dark:bg-red-950/30 rounded-lg border border-red-300 dark:border-red-800">
-                            <p class="text-sm text-red-600 dark:text-red-400">{verificationError}</p>
+                        <div class="p-3 bg-red-100 rounded-lg border border-red-300">
+                            <p class="text-sm text-red-600">{verificationError}</p>
                         </div>
                     {/if}
 
@@ -329,7 +329,7 @@ async function handleReset(event: Event) {
                     <button 
                         type="submit"
                         disabled={isVerifying}
-                        class="w-full bg-teal-600 hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl transition duration-200 transform hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                        class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl transition duration-200 transform hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isVerifying ? m.verifying() : m.verify_identity()}
                     </button>
@@ -337,7 +337,7 @@ async function handleReset(event: Event) {
                     <button 
                         type="button" 
                         onclick={closeModal} 
-                        class="w-full px-5 py-2.5 text-gray-600 dark:text-gray-400 font-semibold rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition duration-200"
+                        class="w-full px-5 py-2.5 text-gray-600 font-semibold rounded-xl hover:bg-gray-100 transition duration-200"
                     >
                         {m.cancel()}
                     </button>
@@ -347,7 +347,7 @@ async function handleReset(event: Event) {
                 <form onsubmit={handleReset} class="space-y-5">
                     <!-- New Password -->
                     <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 dark:text-gray-400 mb-1">
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">
                             {m.new_password()}
                         </label>
                         <input 
@@ -355,13 +355,13 @@ async function handleReset(event: Event) {
                             bind:value={newPassword}
                             required 
                             minlength="6"
-                            class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
+                            class="w-full px-3 py-2 rounded-lg bg-gray-100 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
                         />
                     </div>
 
                     <!-- Confirm Password -->
                     <div>
-                        <label class="block text-xs font-bold uppercase text-gray-500 dark:text-gray-400 mb-1">
+                        <label class="block text-xs font-bold uppercase text-gray-500 mb-1">
                             {m.confirm_password()}
                         </label>
                         <input 
@@ -369,22 +369,22 @@ async function handleReset(event: Event) {
                             bind:value={confirmPassword}
                             required 
                             minlength="6"
-                            class="w-full px-3 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
+                            class="w-full px-3 py-2 rounded-lg bg-gray-100 border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition" 
                         />
-                        <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">{m.password_min_length()}</p>
+                        <p class="text-xs text-gray-400 mt-1">{m.password_min_length()}</p>
                     </div>
 
                     <!-- Password Error Message -->
                     {#if passwordError}
-                        <div class="p-3 bg-red-100 dark:bg-red-950/30 rounded-lg border border-red-300 dark:border-red-800">
-                            <p class="text-sm text-red-600 dark:text-red-400">{passwordError}</p>
+                        <div class="p-3 bg-red-100 rounded-lg border border-red-300">
+                            <p class="text-sm text-red-600">{passwordError}</p>
                         </div>
                     {/if}
 
                     <!-- Reset Button -->
                     <button 
                         type="submit"
-                        class="w-full bg-teal-600 hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl transition duration-200 transform hover:scale-[1.02] active:scale-95"
+                        class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl transition duration-200 transform hover:scale-[1.02] active:scale-95"
                     >
                         {m.reset_password()}
                     </button>
@@ -392,7 +392,7 @@ async function handleReset(event: Event) {
                     <button 
                         type="button" 
                         onclick={closeModal} 
-                        class="w-full px-5 py-2.5 text-gray-600 dark:text-gray-400 font-semibold rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition duration-200"
+                        class="w-full px-5 py-2.5 text-gray-600 font-semibold rounded-xl hover:bg-gray-100 transition duration-200"
                     >
                         {m.cancel()}
                     </button>
@@ -406,22 +406,22 @@ async function handleReset(event: Event) {
 
 
 <!-- Main Login Card -->
-<div class="min-h-screen bg-sky-50 dark:bg-slate-950 flex items-center justify-center p-4 transition-colors">
-    <div class="w-full max-w-md bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-3xl shadow-2xl border-t-4 border-sky-500 dark:border-sky-600 transform transition duration-500 hover:shadow-3xl">
+<div class="min-h-screen bg-sky-50 flex items-center justify-center p-4 transition-colors">
+    <div class="w-full max-w-md bg-white p-8 sm:p-10 rounded-3xl shadow-2xl border-t-4 border-sky-500 transform transition duration-500 hover:shadow-3xl">
 
         <!-- Centered SVG Icon -->
         <div class="flex justify-center mb-6">
-            <img src={favicon} alt="Menu" class="dark:brightness-110" />
+            <img src={favicon} alt="Menu" />
         </div>
 
         <Lang />
     
-        <h1 class="mt-8 text-3xl font-extrabold text-gray-800 dark:text-white text-center mb-1">{m.welcome()}</h1>
-        <p class="text-center text-gray-500 dark:text-slate-400 mb-8">{m.sign_in_to_account()}</p>
+        <h1 class="mt-8 text-3xl font-extrabold text-gray-800 text-center mb-1">{m.welcome()}</h1>
+        <p class="text-center text-gray-500 mb-8">{m.sign_in_to_account()}</p>
 
         <!-- Display Server Message/Error -->
         {#if form?.message}
-            <p class="text-sm bg-red-100 dark:bg-red-950/30 text-red-600 dark:text-red-400 p-3 rounded-lg border border-red-300 dark:border-red-700 mb-4">
+            <p class="text-sm bg-red-100 text-red-600 p-3 rounded-lg border border-red-300 mb-4">
                 {form.message}
             </p>
         {/if}
@@ -429,29 +429,29 @@ async function handleReset(event: Event) {
         <form method="post" action="?/login" use:enhance class="space-y-6">
             <!-- Username Field -->
             <label class="block">
-                <span class="text-gray-700 dark:text-slate-300 font-medium">{m.username()}</span>
+                <span class="text-gray-700 font-medium">{m.username()}</span>
                 <input 
                     name="username" 
                     placeholder={m.enter_username()}
-                    class="mt-1 block w-full px-4 py-2 bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-xl shadow-inner text-gray-800 dark:text-white
+                    class="mt-1 block w-full px-4 py-2 bg-sky-50 border border-sky-200 rounded-xl shadow-inner text-gray-800
                            focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition duration-150"
                 />
             </label>
 
             <!-- Password Field with Visibility Toggle -->
             <label class="block">
-                <span class="text-gray-700 dark:text-slate-300 font-medium">{m.password()}</span>
+                <span class="text-gray-700 font-medium">{m.password()}</span>
                 <div class="relative mt-1">
                     <input 
                         type={passwordVisible ? 'text' : 'password'} 
                         name="password"
                         placeholder="••••••••"
-                        class="block w-full pr-12 px-4 py-2 bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-xl shadow-inner text-gray-800 dark:text-white
+                        class="block w-full pr-12 px-4 py-2 bg-sky-50 border border-sky-200 rounded-xl shadow-inner text-gray-800
                                focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition duration-150"
                     />
                     <button 
                         type="button" 
-                        class="absolute inset-y-0 right-0 flex items-center px-4 text-gray-400 dark:text-slate-500 hover:text-sky-500 dark:hover:text-sky-400 transition"
+                        class="absolute inset-y-0 right-0 flex items-center px-4 text-gray-400 hover:text-sky-500 transition"
                         onclick={togglePasswordVisibility}
                         aria-label={passwordVisible ? 'Hide password' : 'Show password'}
                     >
@@ -476,7 +476,7 @@ async function handleReset(event: Event) {
                 <button 
                     type="button"
                     onclick={openModal}
-                    class="font-semibold text-sky-600 dark:text-sky-400 hover:text-teal-500 dark:hover:text-teal-400 transition duration-150"
+                    class="font-semibold text-sky-600 hover:text-teal-500 transition duration-150"
                 >
                     {m.forgot_password()}?
                 </button>
@@ -485,17 +485,17 @@ async function handleReset(event: Event) {
             <!-- Login Button -->
             <button 
                 type="submit"
-                class="w-full bg-teal-600 dark:bg-teal-500 text-white font-bold px-4 py-3 rounded-xl shadow-lg hover:bg-teal-700 dark:hover:bg-teal-600 
-                       focus:outline-none focus:ring-4 focus:ring-teal-300 dark:focus:ring-teal-800 transition duration-150 transform hover:scale-[1.01]"
+                class="w-full bg-teal-600 text-white font-bold px-4 py-3 rounded-xl shadow-lg hover:bg-teal-700 
+                       focus:outline-none focus:ring-4 focus:ring-teal-300 transition duration-150 transform hover:scale-[1.01]"
             >
                 {m.sign_in()}
             </button>
 
             <!-- Register Link/Button -->
             <div class="text-center pt-2">
-                <p class="text-sm text-gray-600 dark:text-slate-400">
+                <p class="text-sm text-gray-600">
                     {m.no_account()}
-                    <a href="/register" class="font-semibold text-sky-600 dark:text-sky-400 hover:text-teal-500 dark:hover:text-teal-400 transition duration-150">
+                    <a href="/register" class="font-semibold text-sky-600 hover:text-teal-500 transition duration-150">
                         {m.register_here()}
                     </a>
                 </p>

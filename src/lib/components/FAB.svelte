@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Bell } from 'lucide-svelte';
+  import { Bell }from '@lucide/svelte';
   import favicon from '$lib/assets/favicon.svg';
 
   let { unreadCount = 0, class: className = '' } = $props<{ unreadCount: number, user: any, class: string }>();

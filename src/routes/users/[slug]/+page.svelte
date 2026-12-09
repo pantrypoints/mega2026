@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { LockKeyholeOpen, Info, Pen, HandPlatter, HandHelping, HandHeart, HandCoins, ArrowRightLeft, Heart, Brain, BicepsFlexed, Moon, FlaskConical, Orbit, Sun, HandFist, Flower, Sword, Sparkles, MessageCircle, Users, ArrowLeft, User, Star, Tag, MapPin, Calendar, Mail, Phone } from 'lucide-svelte';
+  import { LockKeyholeOpen, Info, Pen, HandPlatter, HandHelping, HandHeart, HandCoins, ArrowRightLeft, Heart, Brain, BicepsFlexed, Moon, FlaskConical, Orbit, Sun, HandFist, Flower, Sword, Sparkles, MessageCircle, Users, ArrowLeft, User, Star, Tag, MapPin, Calendar, Mail, Phone }from '@lucide/svelte';
   import { page } from '$app/stores';
   import { m } from '$lib/paraglide/messages.js';
 
@@ -34,7 +34,7 @@
     requests: { items: requests, base: '/requests', badge: 'bg-blue-50 text-blue-600' }
   };
 
-  import { Circle, TrendingUp } from 'lucide-svelte';
+  import { Circle, TrendingUp }from '@lucide/svelte';
   import { onMount } from 'svelte';
   
   // Color configuration for each personality trait

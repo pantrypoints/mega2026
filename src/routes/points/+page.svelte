@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { ArrowRightLeft, Heart, Send, User, TrendingUp, TrendingDown, ArrowRight } from 'lucide-svelte';
+  import { ArrowRightLeft, Heart, Send, User, SquareArrowDownEnter, SquareArrowDownExit, TrendingUp, TrendingDown, ArrowRight }from '@lucide/svelte';
   import { m } from '$lib/paraglide/messages.js';
 
   export let data: PageData;
@@ -53,17 +53,17 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-6 flex items-center justify-between">
             <div>
-              <p class="text-emerald-600 font-bold text-xs uppercase tracking-widest mb-1">Total Given (Out)</p>
-              <h2 class="text-3xl font-black text-emerald-700">{currentStats.giver.toFixed(2)}</h2>
+              <p class="text-emerald-600 font-bold text-xs uppercase tracking-widest mb-1">Total Received (In)</p>
+              <h2 class="text-3xl font-black text-emerald-800">{currentStats.getter.toFixed(2)}</h2>
             </div>
-            <TrendingUp class="w-12 h-12 text-emerald-200" />
+            <SquareArrowDownEnter class="w-12 h-12 text-emerald-200" />
           </div>
           <div class="bg-sky-50 border border-sky-100 rounded-2xl p-6 flex items-center justify-between">
             <div>
-              <p class="text-sky-600 font-bold text-xs uppercase tracking-widest mb-1">Total Received (In)</p>
-              <h2 class="text-3xl font-black text-sky-700">{currentStats.getter.toFixed(2)}</h2>
+              <p class="text-sky-600 font-bold text-xs uppercase tracking-widest mb-1">Total Given (Out)</p>
+              <h2 class="text-3xl font-black text-sky-800">{currentStats.giver.toFixed(2)}</h2>
             </div>
-            <TrendingDown class="w-12 h-12 text-sky-200" />
+            <SquareArrowDownExit class="w-12 h-12 text-sky-200" />
           </div>
         </div>
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { fade, scale } from 'svelte/transition';
-  import { Sparkles } from 'lucide-svelte';
+  import { Sparkles }from '@lucide/svelte';
   import * as m from '$lib/paraglide/messages.js';
 
   let visible = $state(false);

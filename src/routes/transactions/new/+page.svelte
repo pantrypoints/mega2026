@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { Handshake, ArrowLeft, User, Lock, Package, Star } from 'lucide-svelte';
+  import { Handshake, ArrowLeft, User, Lock, Package, Star }from '@lucide/svelte';
   import { enhance } from '$app/forms';
+  import Points from '$lib/components/Points.svelte';
   
   export let data: PageData;
   export let form;
@@ -15,7 +16,24 @@
   let selectedKind: string = '';
 
   $: totalPoints = product.points * amount;
+
+
+  // Map `initial` → route + label
+  const backMap = {
+    s: { label: 'Back to Service', path: 'services' },
+    p: { label: 'Back to Product', path: 'products' },
+    r: { label: 'Back to Request', path: 'requests' },
+    w: { label: 'Back to Wish',   path: 'wishes' }
+  } as const;
+
+  const back = backMap[product.initial as keyof typeof backMap] ?? {
+    label: 'Back',
+    path: 'products'
+  };
+
+  const backHref = `/${back.path}/${product.initialid}`;
 </script>
+
 
 <svelte:head>
   <title>New Transaction - {product.name}</title>
@@ -24,26 +42,27 @@
 
 
 
-
-
 <div class="min-h-screen bg-sky-50 flex items-center justify-center p-4 transition-colors">
-  <div class="w-full max-w-3xl bg-white p-8 sm:p-10 rounded-3xl shadow-2xl border-t-4 border-sky-500 transition-colors">
-    
-    <a 
-      href="/products/{product.id}" 
-      class="inline-flex items-center text-sky-600 hover:text-sky-800 transition mb-6 font-medium"
-    >
-      <ArrowLeft class="w-4 h-4 mr-1" />
-      Back to Product
-    </a>
+    <div class="w-full max-w-3xl bg-white p-8 sm:p-10 rounded-3xl shadow-2xl border-t-4 border-sky-500 transition-colors">
 
-    <h1 class="text-3xl font-extrabold text-gray-800 text-center mb-1">
-      New Barter Transaction
-    </h1>
-    
-    <p class="text-xl text-gray-600 text-center mb-8">
-      Enter buyer details to proceed
-    </p>
+      <a href={backHref} class="inline-flex items-center text-sky-600 hover:text-sky-800 transition mb-6 font-medium">
+        <ArrowLeft class="w-4 h-4 mr-1" /> {back.label}
+      </a>
+
+      <h1 class="text-3xl font-extrabold text-gray-800 text-center mb-1">
+          New Barter Transaction
+      </h1>
+
+      <p class="text-xl text-gray-600 text-center mb-8">
+          Enter buyer details to proceed
+      </p>
+
+      <!-- Points valuation -->
+      <div class="mb-8 rounded-2xl bg-sky-50 border border-sky-100 py-5 px-4">
+          <Points />
+      </div>
+
+
 
     <!-- Product Summary -->
     <div class="bg-teal-50 rounded-2xl p-6 mb-8 border-l-4 border-teal-400 transition-colors">
@@ -85,6 +104,7 @@
     <form method="POST" action="?/verify" use:enhance class="space-y-6">
       <!-- Hidden fields for product data -->
       <input type="hidden" name="initial" value={product.initial} />
+      <input type="hidden" name="initialid" value={product.initialid} />
       <input type="hidden" name="productName" value={product.name} />
       <input type="hidden" name="productPoints" value={product.points} />
       <input type="hidden" name="productMeasure" value={product.measure} />

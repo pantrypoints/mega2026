@@ -2,7 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { page } from '$app/stores';
 	import { invalidateAll, invalidate } from '$app/navigation';
-	import { Send, Trash2, User, MessageSquare } from 'lucide-svelte';
+	import { Send, Trash2, User, MessageSquare }from '@lucide/svelte';
 	import { onMount, onDestroy } from 'svelte';
 	import { m } from '$lib/paraglide/messages.js';
 

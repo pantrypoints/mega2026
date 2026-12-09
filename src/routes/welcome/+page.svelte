@@ -1,6 +1,6 @@
 <script lang="ts">
     import { m } from '$lib/paraglide/messages';
-    import { Binoculars, Package, ShoppingBag, Megaphone, Sparkles, ArrowRight } from 'lucide-svelte';
+    import { Binoculars, Package, ShoppingBag, Megaphone, Sparkles, ArrowRight }from '@lucide/svelte';
     import { fly } from 'svelte/transition';
     import { quintOut } from 'svelte/easing';
 

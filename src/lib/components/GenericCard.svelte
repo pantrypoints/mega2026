@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Star, Tag } from 'lucide-svelte';
+  import { Star, Tag }from '@lucide/svelte';
   import { m } from '$lib/paraglide/messages.js';
 
   let {

@@ -141,6 +141,13 @@
       "when": 1776917237814,
       "tag": "0019_lowly_khan",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1796783897472,
+      "tag": "0020_glorious_sunfire",
+      "breakpoints": true
     }
   ]
 }
