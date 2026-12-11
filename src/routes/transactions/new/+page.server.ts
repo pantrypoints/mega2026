@@ -24,7 +24,8 @@ export const load: PageServerLoad = async ({ url, locals }) => {
   const giverId = url.searchParams.get('giverId');
 
 
-  if (!name || !points || !measure || !category || !giverId || !initial || !initialid) {
+// !category || 
+  if (!name || !points || !measure || !giverId || !initial || !initialid) {
     throw error(400, 'Missing product information');
   }
 
@@ -132,20 +133,34 @@ export const actions: Actions = {
       .where(eq(user.id, giverId))
       .limit(1);
 
-
-    // Redirect to confirm page with all data
     const confirmParams = new URLSearchParams();
     confirmParams.set('name', productName || '');
     confirmParams.set('points', productPoints || '');
     confirmParams.set('measure', productMeasure || '');
-    confirmParams.set('category', productCategory || '');
-    confirmParams.set('photo', productPhoto || '');
+    if (productCategory) confirmParams.set('category', productCategory);
+    if (productPhoto)    confirmParams.set('photo', productPhoto);
     confirmParams.set('amount', amount);
     confirmParams.set('kind', kind);
     confirmParams.set('initial', initial);
     confirmParams.set('initialid', initialid);
     confirmParams.set('giverId', giverId);
     confirmParams.set('getterId', getter.id);
+
+
+    // Redirect to confirm page with all data
+    // const confirmParams = new URLSearchParams();
+    // confirmParams.set('name', productName || '');
+    // confirmParams.set('points', productPoints || '');
+    // confirmParams.set('measure', productMeasure || '');
+    // confirmParams.set('category', productCategory || '');
+    // confirmParams.set('photo', productPhoto || '');
+    // confirmParams.set('amount', amount);
+    // confirmParams.set('kind', kind);
+    // confirmParams.set('initial', initial);
+    // confirmParams.set('initialid', initialid);
+    // confirmParams.set('giverId', giverId);
+    // confirmParams.set('getterId', getter.id);
+
     // confirmParams.set('giverAvatar', giver.avatar);
     // confirmParams.set('getterAvatar', getter.avatar);
     // confirmParams.set('giverName', giver.username);

@@ -82,10 +82,14 @@
               <span class="font-bold">{product.points}</span>
               <span class="text-sm ml-1">points/{product.measure}</span>
             </div>
-            <div class="text-sm">
-              <span class="font-semibold">Category:</span> 
-              <span>{product.category}</span>
-            </div>
+
+            {#if product.category}
+                <div class="text-sm">
+                  <span class="font-semibold">Category:</span> 
+                  <span>{product.category}</span>
+                </div>
+            {/if}
+
           </div>
           <div class="mt-2 flex items-center text-sm text-gray-600">
             <span class="font-semibold pr-4">Seller:</span>

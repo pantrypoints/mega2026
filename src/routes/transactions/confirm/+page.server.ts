@@ -3,7 +3,6 @@ import { error, redirect } from '@sveltejs/kit';
 import { user, transactions } from '$lib/server/db/schema';
 import { eq } from 'drizzle-orm';
 
-
 export const load: PageServerLoad = async ({ url, locals }) => {
   const db = locals.db;
   if (!locals.user) throw redirect(302, '/login');
@@ -20,7 +19,8 @@ export const load: PageServerLoad = async ({ url, locals }) => {
   const getterId = url.searchParams.get('getterId');
   const kind = url.searchParams.get('kind');
 
-  if (!initial || !initialid || !name || !points || !measure || !category || !amount || !giverId || !getterId) {
+// || !category
+  if (!initial || !initialid || !name || !points || !measure || !amount || !giverId || !getterId) {
     throw error(400, 'Missing transaction information');
   }
 
@@ -81,7 +81,7 @@ export const actions: Actions = {
         amount: parsedAmount,
         photo: productPhoto || null,
         kind,
-        category: productCategory,
+        category: productCategory || null,
         status: 'accepted',
         giverId,
         getterId
@@ -91,5 +91,4 @@ export const actions: Actions = {
     throw redirect(303, `/transactions/success?id=${transaction.id}&points=${totalPoints}`);
   }
 };
-
 

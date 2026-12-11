@@ -1,4 +1,6 @@
 {
+    "transaction_cancelled": "The barter transaction has been cancelled",
+    "go_back_to_item": "Go Back to Item",
     "transaction_inv": "Please manually update the stock remaining!",
     "10 messages": "10 messages max. stockés",
     "add_details": "Ajouter des détails..",

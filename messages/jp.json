@@ -1,4 +1,5 @@
 {
+    "go_back_to_item": "Go Back to Item",
     "transaction_inv": "Please manually update the stock remaining!",
     "$schema": "https://inlang.com/schema/inlang-message-format",
     "10 messages": "保存されるメッセージは最大10件",

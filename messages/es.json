@@ -1,4 +1,5 @@
 {
+    "transaction_cancelled": "The barter transaction has been cancelled",
     "10 messages": "Máx. 10 mensajes almacenados",
     "add_details": "Agregar detalles..",
     "add_new_request_desc": "Agregar nuevo",
@@ -107,6 +108,7 @@
     "getting_started": "Primeros Pasos y Cómo Usar",
     "giver": "Dador",
     "go_to_home": "Ir a Inicio",
+    "go_back_to_item": "Go Back to Item",    
     "gotopointsbanker": "Vaya a su Banquero de Puntos para Restablecer su Contraseña y Actualizar sus Datos",
     "have_account": "¿Ya tienes una Cuenta?",
     "headline": "Título Corto",

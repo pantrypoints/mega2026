@@ -1,36 +1,66 @@
 <script lang="ts">
   import type { PageData } from './$types';
-  import { Handshake, ArrowLeft, Star, User, Package, Tag, ArrowRight, CheckCircle }from '@lucide/svelte';
+  import { Handshake, ArrowLeft, Star, Package, Tag, ArrowRight, CheckCircle } from '@lucide/svelte';
   import { enhance } from '$app/forms';
   import { m } from '$lib/paraglide/messages.js';
-  
-  export let data: PageData;
-  
-  const { initial, initialid, kind, product, amount, totalPoints, giver, getter } = data;
+
+  let { data }: { data: PageData } = $props();
+
+  let cancelled = $state(false);
+
+  const basePaths: Record<string, string> = {
+    p: 'products',
+    s: 'services',
+    w: 'wishes',
+    r: 'requests'
+  };
+
+  let { initial, initialid, kind, product, amount, totalPoints, giver, getter } = $derived(data);
+
+  let backUrl = $derived(
+    basePaths[initial] ? `/${basePaths[initial]}/${encodeURIComponent(initialid)}` : '/'
+  );
 </script>
 
 
 
 <svelte:head>
-  <title>Confirm Transaction - {product.name}</title>
+  <!-- <title>Confirm Transaction - {product.name}</title> -->
+  <title>{cancelled ? 'Transaction Cancelled' : 'Confirm Transaction'} - {product.name}</title>
 </svelte:head>
 
 
 <div class="min-h-screen bg-sky-50 flex flex-col items-center p-4 sm:p-8">
-  <div class="w-full max-w-4xl bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-t-4 border-teal-500">
-    
+  <!-- <div class="w-full max-w-4xl bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-t-4 border-teal-500"> -->
+  <div class="w-full max-w-4xl bg-white p-6 sm:p-10 rounded-3xl shadow-2xl border-t-4 {cancelled
+      ? 'border-red-500'
+      : 'border-teal-500'}"
+  >
+
     <div class="text-center mb-8">
       <h1 class="text-4xl font-extrabold text-gray-900 mb-2">
-        {m.confirm_transaction_title()}
+        {#if !cancelled}
+          <h1 class="text-xl text-gray-600">{m.confirm_transaction_title()}</h1>
+        {:else}
+          <h1 class="text-xl text-gray-600">Transaction Cancelled</h1>
+          <!-- {m.transaction_cancelled()} -->
+        {/if}
       </h1>
-      
-      <p class="text-xl text-gray-600">
-        {m.confirm_transaction_subtitle()}
-      </p>
+
+      {#if !cancelled}
+        <p class="text-xl text-gray-600">{m.confirm_transaction_subtitle()}</p>
+      {/if}
+
+
     </div>
 
     <!-- Product Details -->
-    <div class="bg-gradient-to-br from-teal-50 to-sky-50 rounded-2xl p-6 mb-6 border-2 border-teal-200">
+    <div
+      class="rounded-2xl p-6 mb-6 border-2 bg-gradient-to-br {cancelled
+        ? 'from-red-50 to-rose-50 border-red-200'
+        : 'from-teal-50 to-sky-50 border-teal-200'}"
+    >    
+    <!-- <div class="bg-gradient-to-br from-teal-50 to-sky-50 rounded-2xl p-6 mb-6 border-2 border-teal-200"> -->
       <div class="flex flex-col items-center justify-center gap-4">
         {#if product.photo}
           <img 
@@ -121,35 +151,46 @@
       </div>
     </div>
 
-    <!-- Action Buttons -->
-    <form method="POST" action="" use:enhance class="space-y-4">
-      <input type="hidden" name="initial" value={initial} />
-      <input type="hidden" name="initialid" value={initialid} />
-      <input type="hidden" name="productName" value={product.name} />
-      <input type="hidden" name="productPoints" value={product.points} />
-      <input type="hidden" name="productMeasure" value={product.measure} />
-      <input type="hidden" name="productCategory" value={product.category} />
-      <input type="hidden" name="productPhoto" value={product.photo || ''} />
-      <input type="hidden" name="amount" value={amount} />
-      <input type="hidden" name="kind" value={kind} />
-      <input type="hidden" name="giverId" value={giver.id} />
-      <input type="hidden" name="getterId" value={getter.id} />
+<!-- Action Buttons -->
+{#if cancelled}
+  <a
+    href={backUrl}
+    class="w-full bg-teal-600 text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:bg-teal-700 transition duration-200 active:scale-[.99] transform flex items-center justify-center gap-2"
+  >
+    <ArrowLeft class="w-5 h-5" />
+    {m.go_back_to_item()}
+  </a>
+{:else}
+  <form method="POST" action="" use:enhance class="space-y-4">
+    <input type="hidden" name="initial" value={initial} />
+    <input type="hidden" name="initialid" value={initialid} />
+    <input type="hidden" name="productName" value={product.name} />
+    <input type="hidden" name="productPoints" value={product.points} />
+    <input type="hidden" name="productMeasure" value={product.measure} />
+    <input type="hidden" name="productCategory" value={product.category} />
+    <input type="hidden" name="productPhoto" value={product.photo || ''} />
+    <input type="hidden" name="amount" value={amount} />
+    <input type="hidden" name="kind" value={kind} />
+    <input type="hidden" name="giverId" value={giver.id} />
+    <input type="hidden" name="getterId" value={getter.id} />
 
-      <button
-        type="submit"
-        class="w-full bg-teal-600 text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:bg-teal-700 transition duration-200 active:scale-[.99] transform flex items-center justify-center gap-2"
-      >
-        <CheckCircle class="w-5 h-5" />
-        {m.confirm_transaction()}
-      </button>
+    <button
+      type="submit"
+      class="w-full bg-teal-600 text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:bg-teal-700 transition duration-200 active:scale-[.99] transform flex items-center justify-center gap-2"
+    >
+      <CheckCircle class="w-5 h-5" />
+      {m.confirm_transaction()}
+    </button>
 
-      <a
-        href="/transactions/new"
-        class="block w-full bg-gray-200 text-gray-700 py-4 rounded-2xl font-bold text-lg text-center hover:bg-gray-300 transition duration-200"
-      >
-        {m.cancel()}
-      </a>
-    </form>
+    <button
+      type="button"
+      onclick={() => (cancelled = true)}
+      class="block w-full bg-gray-200 text-gray-700 py-4 rounded-2xl font-bold text-lg text-center hover:bg-gray-300 transition duration-200"
+    >
+      {m.cancel()}
+    </button>
+  </form>
+{/if}
 
   </div>
 </div>
