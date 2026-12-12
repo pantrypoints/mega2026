@@ -126,8 +126,8 @@
             return;
         }
 
-        if (file.size > 5 * 1024 * 1024) {
-            uploadError = 'Image must be less than 5MB';
+        if (file.size > 3024 * 1024) {
+            uploadError = 'Image must be less than 3MB';
             return;
         }
 

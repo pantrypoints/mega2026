@@ -79,8 +79,8 @@
   async function uploadPhoto(e: Event, index: number) {
     const file = (e.target as HTMLInputElement).files?.[0];
     if (!file) return;
-    if (file.size > 500 * 1024) {
-      alert("File too large (>500KB)");
+    if (file.size > 3000 * 1024) {
+      alert("File too large (>3MB)");
       return;
     }
     uploadingIndices.add(index);

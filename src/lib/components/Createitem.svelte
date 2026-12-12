@@ -44,8 +44,8 @@
       return;
     }
     
-    if (file.size > 2000 * 1024) {
-      alert("File too large (>2MB)");
+    if (file.size > 3000 * 1024) {
+      alert("File too large (>3MB)");
       return;
     }
     
